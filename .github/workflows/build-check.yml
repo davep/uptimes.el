@@ -1,4 +1,4 @@
-name: Build checs
+name: Build checks
 
 permissions:
   contents: read
@@ -12,7 +12,7 @@ on:
 jobs:
   test:
 
-    name: blogmore.el unit tests
+    name: uptimes.el build checks
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -41,4 +41,4 @@ jobs:
           emacs --version
           make
 
-### tests.yml ends here
+### build-check.yml ends here
