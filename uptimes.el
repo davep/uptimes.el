@@ -136,18 +136,6 @@ Rather than changing this function, set
   "Function used by `uptimes' to format booted or ended timestamps.
 The value should be a function that takes a FLOAT and returns a string")
 
-
-;; The following functions are borrowed from midnight.el. I've made copies
-;; here for two reasons. First, older versions of emacs don't have
-;; midnight.el, second, (require 'midnight) has side-effects that some
-;; people might not want. Somehow, this "cut-n-paste" method of coding
-;; doesn't quite seem right, perhaps I'm missing something?
-
-(defun uptimes-float-time (&optional tm)
-  "Convert `current-time' (or TM) to a float number of seconds."
-  (cl-multiple-value-bind (s0 s1 s2) (or tm (current-time))
-    (+ (* (float (ash 1 16)) s0) (float s1) (* 0.0000001 s2))))
-
 (defun uptimes-time-float (num)
   "Convert NUM (float seconds since epoch) to a list of 3 integers."
   (let* ((div (ash 1 16))
@@ -157,7 +145,7 @@ The value should be a function that takes a FLOAT and returns a string")
 
 ;; Non-customize variables.
 
-(defvar uptimes-boottime (uptimes-float-time before-init-time)
+(defvar uptimes-boottime (float-time before-init-time)
   "The time that uptimes.el came into existence.
 
 Normaly populated from `before-init-time'.")
@@ -183,12 +171,12 @@ If not supplied BOOTTIME defaults to `uptimes-boottime'."
   (format "%.7f" boottime))
 
 (cl-defun uptimes-uptime (&optional (boottime uptimes-boottime)
-                                    (endtime (uptimes-float-time)))
+                                    (endtime (float-time)))
   "Return the uptime of BOOTTIME at ENDTIME."
   (- endtime boottime))
 
 (cl-defun uptimes-uptime-values (&optional (boottime uptimes-boottime)
-                                           (endtime (uptimes-float-time)))
+                                           (endtime (float-time)))
   "Get the different parts of an uptime.
 
 BOOTTIME is an optional boot-time for an Emacs process, if not supplied the
@@ -237,7 +225,7 @@ The result is returned as the following `list':
                     (push (cons key this) list))
                        (setf (cdr this) now)
                        (trunc (sort list sort-pred)))))
-      (let ((now (uptimes-float-time)))
+      (let ((now (float-time)))
         (setq uptimes-last-n
               (update uptimes-last-n now
                       (lambda (x y) (> (cddr x) (cddr y)))))
@@ -338,7 +326,7 @@ See `uptimes-print-uptime' for other ways to customize the output."
   (message "Emacs has been up and running for %s"
            (format-seconds
             "%Y, %D, %H, %M and %z%S"
-            (- (uptimes-float-time) uptimes-boottime))))
+            (- (float-time) uptimes-boottime))))
 
 ;; Register our presence and, if `uptimes-auto-save' is true, kick off the
 ;; auto-save process.
