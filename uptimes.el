@@ -1,11 +1,11 @@
 ;;; uptimes.el --- Track and display session uptimes  -*- lexical-binding: t; -*-
-;; Copyright 1999-2019 by Dave Pearson <davep@davep.org>
+;; Copyright 1999-2026 by Dave Pearson <davep@davep.org>
 
 ;; Author: Dave Pearson <davep@davep.org>
 ;; Version: 3.8
 ;; Keywords: processes, uptime
 ;; URL: https://github.com/davep/uptimes.el
-;; Package-Requires: ((cl-lib "0.5") (emacs "24"))
+;; Package-Requires: ((emacs "24.3"))
 
 ;; This program is free software: you can redistribute it and/or modify it
 ;; under the terms of the GNU General Public License as published by the
@@ -29,14 +29,6 @@
 ;; The latest version of uptimes.el can be found at:
 ;;
 ;;   <URL:https://github.com/davep/uptimes.el>
-
-;;; Thanks:
-;;
-;; Istvan Marko <imarko@pacificnet.net> for pointing out that a default of
-;; one second for `uptimes-auto-save-interval' was probably a little OTT.
-;;
-;; Doug Elias <dme7@cornell.edu> for pointing out that midnight.el is a
-;; recent addition to emacs.
 
 ;;; Code:
 
@@ -82,17 +74,17 @@
 
 (defface uptimes-headings-face
   '((default :inherit font-lock-comment-face))
-  "Face for headings (after the header and before the uptimes) in the `uptimes' buffer."
+  "Face used for table headings."
   :group 'uptimes)
 
 (defface uptimes-current-uptime-face
   '((default :inherit font-lock-variable-name-face))
-  "Face used when the uptime of the current Emacs is shown in the `uptimes' buffer."
+  "Face used for the uptime of the current Emacs instance."
   :group 'uptimes)
 
 (defface uptimes-other-uptime-face
   '((default :inherit font-lock-constant-face))
-  "Face used when an uptime (other than for the current Emacs) is shown in the `uptimes' buffer."
+  "Face used for the uptime of other Emacs instances."
   :group 'uptimes)
 
 (defvar uptimes-headings-string
