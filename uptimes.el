@@ -2,7 +2,7 @@
 ;; Copyright 1999-2026 by Dave Pearson <davep@davep.org>
 
 ;; Author: Dave Pearson <davep@davep.org>
-;; Version: 3.8
+;; Version: 3.9
 ;; Keywords: processes, uptime
 ;; URL: https://github.com/davep/uptimes.el
 ;; Package-Requires: ((emacs "24.3"))
