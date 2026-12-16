@@ -1,5 +1,5 @@
 ;;; uptimes.el --- Track and display session uptimes  -*- lexical-binding: t; -*-
-;; Copyright 1999-2019 by Dave Pearson <davep@davep.org>
+;; Copyright 1999-2026 by Dave Pearson <davep@davep.org>
 
 ;; Author: Dave Pearson <davep@davep.org>
 ;; Version: 3.8
