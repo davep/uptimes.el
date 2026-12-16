@@ -30,14 +30,6 @@
 ;;
 ;;   <URL:https://github.com/davep/uptimes.el>
 
-;;; Thanks:
-;;
-;; Istvan Marko <imarko@pacificnet.net> for pointing out that a default of
-;; one second for `uptimes-auto-save-interval' was probably a little OTT.
-;;
-;; Doug Elias <dme7@cornell.edu> for pointing out that midnight.el is a
-;; recent addition to emacs.
-
 ;;; Code:
 
 ;; Bits that we need.
