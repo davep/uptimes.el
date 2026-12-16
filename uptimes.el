@@ -74,17 +74,17 @@
 
 (defface uptimes-headings-face
   '((default :inherit font-lock-comment-face))
-  "Face for headings (after the header and before the uptimes) in the `uptimes' buffer."
+  "Face used for table headings."
   :group 'uptimes)
 
 (defface uptimes-current-uptime-face
   '((default :inherit font-lock-variable-name-face))
-  "Face used when the uptime of the current Emacs is shown in the `uptimes' buffer."
+  "Face used for the uptime of the current Emacs instance."
   :group 'uptimes)
 
 (defface uptimes-other-uptime-face
   '((default :inherit font-lock-constant-face))
-  "Face used when an uptime (other than for the current Emacs) is shown in the `uptimes' buffer."
+  "Face used for the uptime of other Emacs instances."
   :group 'uptimes)
 
 (defvar uptimes-headings-string
