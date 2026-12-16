@@ -5,7 +5,7 @@
 ;; Version: 3.9
 ;; Keywords: processes, uptime
 ;; URL: https://github.com/davep/uptimes.el
-;; Package-Requires: ((emacs "24.3"))
+;; Package-Requires: ((emacs "25.1"))
 
 ;; This program is free software: you can redistribute it and/or modify it
 ;; under the terms of the GNU General Public License as published by the
@@ -122,18 +122,11 @@ HOURS MINS and SECS and returns a string.")
 TIME is a float.
 Rather than changing this function, set
 `uptimes-timestamp-formatter' to a function of your choice."
-  (format "%19s " (format-time-string "%Y-%m-%d %T" (uptimes-time-float time))))
+  (format "%19s " (format-time-string "%Y-%m-%d %T" time)))
 
 (defvar uptimes-timestamp-formatter #'uptimes-default-timestamp-formatter
   "Function used by `uptimes' to format booted or ended timestamps.
 The value should be a function that takes a FLOAT and returns a string")
-
-(defun uptimes-time-float (num)
-  "Convert NUM (float seconds since epoch) to a list of 3 integers."
-  (let* ((div (ash 1 16))
-         (1st (floor num div)))
-    (list 1st (floor (- num (* (float div) 1st)))
-          (round (* 10000000 (mod num 1))))))
 
 ;; Non-customize variables.
 
