@@ -88,7 +88,7 @@
   :group 'uptimes)
 
 (defvar uptimes-headings-string
-  (concat "\n\nBoot                Endtime             Uptime       This emacs\n"
+  (concat "\n\nBoot                Endtime             Uptime       This Emacs\n"
           "=================== =================== ============ ==========\n")
   "String of column headings in an `uptimes' buffer.
 This is shown after the header, and before the list of uptimes above each list.
